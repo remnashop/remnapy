@@ -1,4 +1,4 @@
-"""Check the SDK against the OpenAPI spec of the panel it covers in full (3.4.8).
+"""Check the SDK against the OpenAPI spec of the panel it covers in full (3.4.11).
 
 These tests are offline: no live panel is needed, only shape is compared.
 """

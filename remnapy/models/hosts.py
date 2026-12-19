@@ -132,6 +132,11 @@ class UpdateHostRequestDto(BaseModel):
         serialization_alias="excludeFromSubscriptionTypes",
         description="Subscription types from which this host will be excluded.",
     )
+    include_in_srr_rules: Optional[list[str]] = Field(
+        None,
+        serialization_alias="includeInSrrRules",
+        description="Panel 3.4.11+. Subscription request rules that serve this host.",
+    )
 
     @property
     def inbound_uuid(self) -> Optional[UUID]:
@@ -182,6 +187,11 @@ class HostResponseDto(BaseModel):
         default_factory=list,
         alias="excludeFromSubscriptionTypes",
         description="Subscription types from which this host is excluded.",
+    )
+    include_in_srr_rules: list[str] = Field(
+        default_factory=list,
+        alias="includeInSrrRules",
+        description="Panel 3.4.11+. Subscription request rules that serve this host.",
     )
 
     @property
@@ -253,6 +263,11 @@ class CreateHostRequestDto(BaseModel):
         default_factory=list,
         serialization_alias="excludeFromSubscriptionTypes",
         description="Subscription types from which this host will be excluded.",
+    )
+    include_in_srr_rules: Optional[list[str]] = Field(
+        None,
+        serialization_alias="includeInSrrRules",
+        description="Panel 3.4.11+. Subscription request rules that serve this host.",
     )
 
     @property
