@@ -76,3 +76,8 @@ class UpdateManyHostsRequestDto(BaseModel):
     exclude_from_subscription_types: Optional[list[SubscriptionType]] = Field(
         None, serialization_alias="excludeFromSubscriptionTypes"
     )
+    include_in_srr_rules: Optional[list[str]] = Field(
+        None,
+        serialization_alias="includeInSrrRules",
+        description="Panel 3.4.11+. Subscription request rules that serve this host.",
+    )

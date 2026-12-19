@@ -17,7 +17,7 @@ This library simplifies working with the API by providing convenient controllers
 A release is a git tag; install it straight from GitHub:
 
 ```bash
-pip install "remnapy @ git+https://github.com/remnashop/remnapy.git@v3.4.8"
+pip install "remnapy @ git+https://github.com/remnashop/remnapy.git@v3.4.11"
 ```
 
 With uv:
@@ -28,7 +28,7 @@ With uv:
 dependencies = ["remnapy"]
 
 [tool.uv.sources]
-remnapy = { git = "https://github.com/remnashop/remnapy", tag = "v3.4.8" }
+remnapy = { git = "https://github.com/remnashop/remnapy", tag = "v3.4.11" }
 ```
 
 Releases up to 3.2.1 are also on PyPI; later ones are published only as tags.
@@ -44,12 +44,13 @@ pip install git+https://github.com/remnashop/remnapy.git@production
 
 ## 🫥 Compatible versions
 
-The package version is the panel it covers in full: `remnapy` **3.4.8** has every endpoint and field of Remnawave **3.4.8**. It also works with every older 3.x panel, down to **3.0.0**. Both are checked offline against the panels' OpenAPI specs (`tests/spec/`, see [Tests](#-tests)).
+The package version is the panel it covers in full: `remnapy` **3.4.11** has every endpoint and field of Remnawave **3.4.11**. It also works with every older 3.x panel, down to **3.0.0**. Both are checked offline against the panels' OpenAPI specs (`tests/spec/`, see [Tests](#-tests)).
 
 | Package Version | Covered in full | Works with panels |
 | --------------- | --------------- | ----------------- |
-| 3.4.8           | 3.4.8           | 3.0.0 – 3.4.8     |
-| 3.2.1           | 3.2.1           | 3.1.0 – 3.4.8 ¹   |
+| 3.4.11          | 3.4.11          | 3.0.0 – 3.4.11    |
+| 3.4.8           | 3.4.8           | 3.0.0 – 3.4.11    |
+| 3.2.1           | 3.2.1           | 3.1.0 – 3.4.11 ¹  |
 
 ¹ Panel 3.4 ignores host squad exclusions sent by this release.
 
@@ -66,6 +67,7 @@ An endpoint a panel does not have answers with an API error (usually 404). A fie
 | 3.3.0  | `node_integrations`; shared lists and `sync_node_plugin()` in `node_plugins`; geocheck in `connections`; node `integration_uuids`; host `mapper`; SRR `respond_with_remarks` |
 | 3.4.0  | `get_tags()` / `set_tags()` on config profiles, internal and external squads, node plugins, subpage configs and subscription templates; `get_shared_list_by_name()`, `delete_shared_list()`; host `internal_squads`; slashes in snippet names |
 | 3.4.4  | `hosts.clone_host()`                                                                                                                                                              |
+| 3.4.11 | host `include_in_srr_rules`                                                                                                                                                       |
 
 Host squads changed in 3.4.0: older panels take `excluded_internal_squads`, newer ones `internal_squads` (`EXCLUDE` or `ALLOW_ONLY` mode) and ignore the old field, which is always empty in their responses.
 
@@ -123,15 +125,15 @@ uv run pytest tests/test_spec_conformance.py tests/test_spec_compat.py
 
 These run offline against the bundled OpenAPI specs:
 
-- `test_spec_conformance.py` — the SDK matches panel 3.4.8, the version it covers in full (`tests/spec/remnawave-3.4.8.json`), endpoint for endpoint and field for field.
+- `test_spec_conformance.py` — the SDK matches panel 3.4.11, the version it covers in full (`tests/spec/remnawave-3.4.11.json`), endpoint for endpoint and field for field.
 - `test_spec_compat.py` — the SDK keeps working with every panel in `tests/spec/`: each endpoint exists from the version listed in `ENDPOINT_SINCE`, every field the panel requires is sent, every response and webhook parses.
 
-`tests/spec/` keeps the panels where something the SDK uses changed: 3.0.0, 3.1.0, 3.2.0, 3.2.2, 3.2.3, 3.3.0, 3.4.0, 3.4.4 and 3.4.8.
+`tests/spec/` keeps the panels where something the SDK uses changed: 3.0.0, 3.1.0, 3.2.0, 3.2.2, 3.2.3, 3.3.0, 3.4.0, 3.4.4, 3.4.8 and 3.4.11.
 
 To check another panel version, add its spec (needs Docker; the panel runs on a throwaway database and is removed afterwards):
 
 ```bash
-scripts/fetch-panel-spec.sh 3.4.8
+scripts/fetch-panel-spec.sh 3.4.11
 ```
 
 The remaining tests call a live panel and read its address and fixtures from `.env` (see `tests/conftest.py`).
